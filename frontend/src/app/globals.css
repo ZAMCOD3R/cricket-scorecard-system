@@ -1,0 +1,709 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0b1220;
+  --panel: #111c2d;
+  --panel2: #17253a;
+  --line: #26364d;
+  --text: #f0f5fc;
+  --muted: #91a2b9;
+  --lime: #c7fa61;
+  --green: #44d6a0;
+  --blue: #70a9ff;
+
+  --background: #0b1220;
+  --surface: #111c2d;
+  --surface-subtle: #17253a;
+  --foreground: #f0f5fc;
+  --foreground-muted: #91a2b9;
+  --border: #26364d;
+  --border-subtle: #1e2c40;
+  --primary: #c7fa61;
+  --primary-hover: #b5ee4d;
+  --primary-subtle: rgba(199, 250, 97, 0.15);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+
+/* Light Theme Variables */
+html.light, body.light, [data-theme="light"] {
+  --bg: #f3f6f9;
+  --panel: #ffffff;
+  --panel2: #edf2f8;
+  --line: #dfe6ef;
+  --text: #162238;
+  --muted: #697a92;
+
+  --background: #f3f6f9;
+  --surface: #ffffff;
+  --surface-subtle: #edf2f8;
+  --foreground: #162238;
+  --foreground-muted: #697a92;
+  --border: #dfe6ef;
+  --border-subtle: #e2e8f0;
+  --primary: #285de8;
+  --primary-hover: #1f4bc1;
+  --primary-subtle: rgba(40, 93, 232, 0.12);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Accessible interactive focus ring with Cobalt accent */
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
+  outline: 2px solid #285de8 !important;
+  outline-offset: 2px !important;
+}
+
+/* Tabular figures for cricket numbers, scores, run rates, overs */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* Subtle, smooth transitions for interactive elements */
+button, a, input, select, textarea {
+  transition-property: color, background-color, border-color, box-shadow, transform;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Reference Animation Keyframes */
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-enter {
+  animation: enter 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pop {
+  0% { transform: scale(1); }
+  50% {
+    transform: scale(1.12);
+    color: #285de8;
+  }
+  100% { transform: scale(1); }
+}
+
+.animate-pop {
+  animation: pop 0.35s ease;
+}
+
+@keyframes pulse-dot {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(40, 93, 232, 0.4);
+    opacity: 1;
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(40, 93, 232, 0);
+    opacity: 0.7;
+  }
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 1.8s infinite;
+}
+
+/* ========================================================
+   CricketOS: 02 · Cobalt Precision (Permanent Blue Theme)
+   ======================================================== */
+:root {
+  --ink: #17233d;
+  --muted-ref: #60728f;
+  --line-ref: #dfe7f4;
+  --accent: #285de8;
+  --accent-hover: #1f4bc1;
+  --darkcta: #17233d;
+  --darkhover: #273b62;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.canvas {
+  --accent: #285de8;
+  --accent-hover: #1f4bc1;
+  --darkcta: #17233d;
+  --darkhover: #273b62;
+  background-color: #f4f7fc;
+  border-color: #dfe7f4;
+  color: #17233d;
+  min-height: 100vh;
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition: background 0.3s var(--ease), border-color 0.3s var(--ease);
+  background-image:
+    radial-gradient(ellipse at 12% 8%, rgba(40, 93, 232, 0.08), transparent 40%),
+    radial-gradient(ellipse at 88% 88%, rgba(40, 93, 232, 0.07), transparent 38%);
+}
+
+.canvas:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.45;
+  background:
+    radial-gradient(ellipse at 22% 26%, rgba(40, 93, 232, 0.06), transparent 30%),
+    radial-gradient(ellipse at 78% 70%, rgba(40, 93, 232, 0.05), transparent 32%),
+    linear-gradient(115deg, transparent 0 47%, rgba(40, 93, 232, 0.035) 47.1% 47.3%, transparent 47.4%);
+  background-size: 140% 140%;
+  animation: ambientDrift 15s ease-in-out infinite alternate;
+}
+
+.canvas:after {
+  content: "";
+  position: absolute;
+  left: -12%;
+  right: -12%;
+  height: 2px;
+  top: 21%;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(0.2px);
+  opacity: 0.5;
+  background: linear-gradient(90deg, transparent, rgba(40, 93, 232, 0.28), transparent);
+  transform: translateX(-70%);
+  animation: boundaryFlow 10s ease-in-out infinite;
+}
+
+/* Header Top */
+.canvas .top {
+  width: min(100%, 1020px);
+  height: 68px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 10;
+}
+
+.canvas .product {
+  font-size: 13.5px;
+  font-weight: 750;
+  color: #17233d;
+  letter-spacing: -0.02em;
+}
+
+/* Card Styling: Cobalt Precision */
+.canvas .card {
+  width: 100%;
+  max-width: 470px;
+  background: #ffffff;
+  border: 1px solid #e0e7f2;
+  border-radius: 18px;
+  padding: 30px 32px;
+  box-shadow: 0 4px 6px -1px rgba(35, 69, 122, 0.04), 0 16px 40px -4px rgba(35, 69, 122, 0.08);
+  position: relative;
+  z-index: 1;
+  backdrop-filter: blur(8px);
+  animation: cardArrival 0.6s var(--ease) both;
+  transform-origin: 50% 60%;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s, border-color 0.25s;
+}
+
+.canvas .card:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 18%;
+  width: 64%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(40, 93, 232, 0.4), transparent);
+  opacity: 0.85;
+}
+
+/* Brandmark & Seam Emblem: Cobalt Navy & Light Cobalt Blue */
+.canvas .brandmark {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #19305d;
+  color: #a9c4ff;
+  font-size: 18px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s var(--ease), box-shadow 0.3s;
+}
+
+.canvas .brandmark:hover {
+  transform: rotate(-8deg) scale(1.05);
+  box-shadow: 0 0 0 5px rgba(40, 93, 232, 0.12);
+}
+
+.canvas .edition {
+  background: #e7eefb;
+  color: #4b6390;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 30px;
+  padding: 5px 11px;
+  letter-spacing: 0.02em;
+}
+
+.canvas .emblem {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #1c3260;
+  color: #9fc0ff;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 14px;
+  font-size: 21px;
+  position: relative;
+  overflow: hidden;
+  animation: emblemFloat 5s ease-in-out infinite;
+  box-shadow: 0 4px 12px rgba(28, 50, 96, 0.15);
+}
+
+.canvas .intro {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.canvas .intro h2 {
+  font-size: 25px;
+  letter-spacing: -0.05em;
+  font-weight: 760;
+  color: #17233d;
+  margin: 0;
+}
+
+.canvas .intro p {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #60728f;
+  margin: 6px auto 0;
+  max-width: 360px;
+}
+
+/* Notice Box: Light Blue Tint */
+.canvas .notice {
+  background: #f5f8ff;
+  border: 1px solid #e5ecfa;
+  border-radius: 13px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  transition: transform 0.25s var(--ease), border-color 0.25s, box-shadow 0.25s;
+}
+
+.canvas .notice:hover {
+  transform: translateY(-1px);
+  border-color: rgba(40, 93, 232, 0.25);
+  box-shadow: 0 6px 16px rgba(25, 48, 93, 0.06);
+}
+
+.canvas .notice b {
+  font-size: 13px;
+  color: #17233d;
+  display: block;
+}
+
+.canvas .notice p {
+  font-size: 11.5px;
+  color: #53647f;
+  line-height: 1.65;
+  margin: 6px 0 0;
+}
+
+/* Segmented Buttons: Cobalt Slate Background */
+.canvas .segment {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  background: #eaf0fa;
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+
+.canvas .segment button {
+  border: 0;
+  background: transparent;
+  color: #5c6f8c;
+  border-radius: 9px;
+  padding: 9px 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  transition: background 0.18s, color 0.18s, box-shadow 0.18s, transform 0.18s;
+  cursor: pointer;
+}
+
+.canvas .segment button:hover {
+  color: #17233d;
+}
+
+.canvas .segment button:active {
+  transform: scale(0.98);
+}
+
+.canvas .segment button.active {
+  background: #ffffff;
+  color: #17233d;
+  box-shadow: 0 2px 6px rgba(25, 48, 93, 0.08);
+}
+
+/* Method Selector */
+.canvas .method {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #edf2f9;
+  margin-bottom: 16px;
+}
+
+.canvas .method > span {
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: #71839e;
+  font-weight: 800;
+}
+
+.canvas .method .segment {
+  margin: 0;
+  border-radius: 30px;
+}
+
+.canvas .method .segment button {
+  padding: 6px 11px;
+  border-radius: 25px;
+  font-size: 10.5px;
+}
+
+/* Inputs */
+.canvas .field {
+  margin-bottom: 14px;
+}
+
+.canvas .label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  color: #2b3952;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.canvas .inputwrap {
+  position: relative;
+}
+
+.canvas .inputwrap .input {
+  padding-right: 56px;
+}
+
+.canvas .input {
+  width: 100%;
+  height: 44px;
+  padding: 0 13px;
+  border: 1px solid #dce5f2;
+  border-radius: 11px;
+  background: #ffffff;
+  color: #17233d;
+  font-size: 12.5px;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s, transform 0.18s;
+}
+
+.canvas .input::placeholder {
+  color: #9bb0ce;
+}
+
+.canvas .input:focus {
+  outline: 0;
+  border-color: #285de8;
+  box-shadow: 0 0 0 4px rgba(40, 93, 232, 0.12);
+  transform: translateY(-1px);
+}
+
+.canvas .show {
+  position: absolute;
+  right: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: none;
+  color: #6d809d;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 5px 6px;
+  cursor: pointer;
+  transition: color 0.18s;
+}
+
+.canvas .show:hover {
+  color: #285de8;
+}
+
+.canvas .link {
+  border: 0;
+  background: none;
+  color: #285de8;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 0;
+  cursor: pointer;
+  transition: color 0.18s;
+}
+
+.canvas .link:hover {
+  text-decoration: underline;
+  color: #1f4bc1;
+}
+
+/* Primary CTA Button: Cobalt Blue */
+.canvas .cta {
+  width: 100%;
+  min-height: 46px;
+  border: 0;
+  border-radius: 11px;
+  background: #285de8;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  box-shadow: 0 4px 12px rgba(40, 93, 232, 0.22);
+  transition: transform 0.16s var(--ease), background 0.18s, box-shadow 0.18s;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.canvas .cta:before {
+  content: "";
+  position: absolute;
+  inset: -50% auto -50% -35%;
+  width: 24%;
+  transform: skewX(-22deg) translateX(-220%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transition: transform 0.65s var(--ease);
+  z-index: -1;
+}
+
+.canvas .cta:hover:before {
+  transform: skewX(-22deg) translateX(720%);
+}
+
+.canvas .cta:hover {
+  background: #1f4bc1;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(40, 93, 232, 0.28);
+}
+
+.canvas .cta:active {
+  transform: translateY(1px) scale(0.99);
+  box-shadow: 0 2px 6px rgba(40, 93, 232, 0.2);
+}
+
+.canvas .cta.dark {
+  background: #17233d;
+  box-shadow: 0 4px 12px rgba(23, 35, 61, 0.18);
+}
+
+.canvas .cta.dark:hover {
+  background: #273b62;
+  box-shadow: 0 8px 20px rgba(23, 35, 61, 0.24);
+}
+
+.canvas .cta:focus-visible {
+  outline: 3px solid rgba(40, 93, 232, 0.4);
+  outline-offset: 3px;
+}
+
+.canvas .cta.loading {
+  pointer-events: none;
+  opacity: 0.88;
+}
+
+.canvas .cta.loading:after {
+  content: "";
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: loginSpin 0.65s linear infinite;
+  transform: translateY(-50%);
+}
+
+.canvas .rule {
+  height: 1px;
+  background: #edf2f9;
+  margin: 16px 0 12px;
+}
+
+.canvas .foot {
+  text-align: center;
+  font-size: 11px;
+  color: #72839d;
+  line-height: 1.8;
+}
+
+.canvas .foot button {
+  display: block;
+  margin: 2px auto 0;
+  color: #285de8;
+  font-size: 12px;
+  font-weight: 750;
+  border: 0;
+  background: none;
+  padding: 3px;
+  cursor: pointer;
+  transition: color 0.18s;
+}
+
+.canvas .foot button:hover {
+  text-decoration: underline;
+  color: #1f4bc1;
+}
+
+.canvas .heart-note {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  margin-top: 14px;
+  font-size: 10px;
+  letter-spacing: 0.015em;
+  color: #8b9db7;
+}
+
+.canvas .heart-note .heart {
+  display: inline-block;
+  color: #285de8;
+  font-size: 12px;
+  transform-origin: center;
+  animation: heartBeat 2.4s ease-in-out infinite;
+}
+
+.canvas .footer {
+  text-align: center;
+  padding: 12px 16px 20px;
+  color: #8496b0;
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+}
+
+/* Animations Trigger Classes */
+.canvas.delivery-pulse .card {
+  animation: deliveryPulse 0.48s var(--ease);
+}
+
+.canvas.delivery-pulse .emblem {
+  animation: ballDelivery 0.68s var(--ease);
+}
+
+.canvas.auth-change .card {
+  animation: authShift 0.38s var(--ease);
+}
+
+.canvas.login-success .card {
+  animation: loginSuccess 0.65s var(--ease);
+}
+
+.canvas.login-success .emblem {
+  box-shadow: 0 0 0 8px rgba(40, 93, 232, 0.18);
+}
+
+/* Keyframes Definitions */
+@keyframes boundaryFlow {
+  0% { transform: translateX(-65%); opacity: 0; }
+  18% { opacity: 0.9; }
+  55% { transform: translateX(0); opacity: 0.65; }
+  100% { transform: translateX(65%); opacity: 0; }
+}
+
+@keyframes emblemFloat {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-3px) rotate(2deg); }
+}
+
+@keyframes cardArrival {
+  0% { opacity: 0; transform: translateY(12px) scale(0.99); filter: blur(2px); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+@keyframes deliveryPulse {
+  0% { transform: scale(1); }
+  36% { transform: scale(1.008); }
+  100% { transform: scale(1); }
+}
+
+@keyframes ballDelivery {
+  0% { transform: translateX(-14px) rotate(-35deg); }
+  55% { transform: translateX(5px) rotate(14deg); }
+  100% { transform: translateX(0) rotate(0); }
+}
+
+@keyframes authShift {
+  0% { opacity: 0.7; transform: translateY(5px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ambientDrift {
+  0% { background-position: 0% 0%, 100% 100%, 0 0; transform: translateX(-0.3%); }
+  100% { background-position: 100% 40%, 0% 70%, 0 0; transform: translateX(0.3%); }
+}
+
+@keyframes heartBeat {
+  0%, 80%, 100% { transform: scale(1); }
+  86% { transform: scale(1.22); }
+  92% { transform: scale(1.04); }
+}
+
+@keyframes loginSpin {
+  to { transform: translateY(-50%) rotate(360deg); }
+}
+
+@keyframes loginSuccess {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.012); }
+  100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

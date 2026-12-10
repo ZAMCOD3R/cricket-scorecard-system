@@ -1,0 +1,49 @@
+node_modules/
+.next/
+dist/
+coverage/
+
+.env
+.env.local
+.env.*.local
+
+*.log
+
+.DS_Store
+Thumbs.db
+
+.vscode/
+.idea/
+
+# Build output
+build/
+
+# Supabase local
+supabase/.temp/
+
+# Secrets and local credentials
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Private runtime databases
+data/
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+uploads/
+backups/
+*.dump
+*.backup
+
+# Package caches and generated artifacts
+.npm-tmp-cache/
+.npm/
+.cache/
+.turbo/
+out/
+*.tsbuildinfo
