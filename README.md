@@ -1,20 +1,46 @@
-# Cricket Scorecard System
+# CricketOS — Cricket Academy Command Center
 
-A desktop/laptop-first web application for local cricket academies, providing digital cricket scoring, tournament management, player statistics, historical records, and post-match analysis.
+> **Every Ball. Every Match. One Platform.**
 
-## Current Development Phase
+A full-stack cricket academy management and digital scoring application designed for local academies, coaches, scorers and spectators.
 
-**Phase 0 — Foundation (Complete)**
+## Why I built CricketOS
 
-The foundational environment has been established:
+At my cricket academy, matches were recorded using handwritten paper scorecards. These could get misplaced or lost, making historical results and player performance difficult to retrieve. CricketOS explores a paperless alternative that brings match operations and scoring into one application.
 
-- Next.js 16 frontend with React 19, TypeScript, and Tailwind CSS v4
-- NestJS 12 backend with TypeScript and `GET /api/v1/health` endpoint
-- Testing infrastructure (Vitest for backend)
-- Linting (ESLint for frontend, oxlint for backend)
-- Supabase CLI available for local development tooling
+## Application modules
 
-Application business features (scoring, tournaments, analytics) have not yet been implemented.
+The repository contains frontend routes, backend modules and scoring tests for:
+
+| Module | Scope |
+| --- | --- |
+| Academy operations | Academy onboarding, teams, squads and players |
+| Match preparation | Fixtures, toss and playing XI |
+| Scoring | Ball-by-ball recording, innings and scorecards |
+| Spectator experience | Public-token match routes and QR sharing |
+| Competition management | Fixtures, standings, knockout and net run rate engines |
+| Analytics | Player statistics, momentum and AI-related interfaces |
+| Reporting | Scorecard PDF generation and match history |
+
+## Architecture
+
+```mermaid
+flowchart TD
+  A[Academy administrator or scorer] --> B[Next.js dashboard]
+  B --> C[NestJS REST API]
+  C --> D[Academy and match modules]
+  C --> E[Scoring and tournament engines]
+  C --> F[Player analytics]
+  C --> G[Supabase integration]
+  H[Spectator] --> I[Public match view]
+  I --> C
+```
+
+## Project status
+
+Active development prototype. Source inspection confirms the presence of these modules and relevant test files; a fresh end-to-end run and hosted demonstration have not been independently verified. No public deployment URL is advertised.
+
+The development commands and technical documentation below describe the existing project setup.
 
 ## Development Commands
 
